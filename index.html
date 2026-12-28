@@ -1,0 +1,17 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Majlis Nurul Kamilah — Asisten Bendahara</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="login" class="login"><div class="login-card"><div class="logo">۞</div><h1>MAJLIS<br><span>NURUL KAMILAH</span></h1><p>ASISTEN BENDAHARA KABILAH</p><label>PIN Bendahara</label><input id="pin" type="password" inputmode="numeric" placeholder="••••••"><button class="btn gold" onclick="login()">MASUK →</button><small>Khusus Bendahara & Pengurus • PIN awal 123456</small></div></div>
+<div id="app" class="hidden">
+<header><div><small>MAJLIS NURUL KAMILAH</small><h2 id="judul">Beranda</h2></div><button class="icon" onclick="logout()">⎋</button></header>
+<main id="main"></main>
+<nav>
+<button data-nav="beranda" onclick="go('beranda')">⌂<span>Beranda</span></button>
+<button data-nav="jamaah" onclick="go('jamaah')">👥<span>Jamaah</span></button>
+<button data-nav="kas" onclick="go('kas')">⇄<span>Arus Kas</span></button>
+<button data-nav="aset" onclick="go('aset')">▦<span>Aset</span></button>
+<button data-nav="rekap" onclick="go('rekap')">▤<span>Rekap</span></button>
+</nav></div>
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+<script src="data.js"></script><script src="jamaah.js"></script><script src="kas.js"></script><script src="aset.js"></script><script src="rekap.js"></script><script src="app.js"></script>
+</body></html>
