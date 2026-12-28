@@ -1,0 +1,7 @@
+function viewAset(){let c=s=>DB.aset.filter(a=>a.status==s).length;return `<div class="grid"><div class="card"><b class="green-t">${c("ada")} Ada</b></div><div class="card"><b class="gold-t">${c("dipinjam")} Dipinjam</b></div><div class="card"><b class="red-t">${c("rusak")} Rusak</b></div><div class="card"><b>${DB.aset.length} Total</b></div></div>
+<button class="btn gold" onclick="formAset()">+ Tambah Aset</button><div style="height:14px"></div>
+${DB.aset.map(a=>`<div class="card"><div class="row"><b>${esc(a.nama)} (${a.jumlah})</b><span class="chip ${a.status}">${a.status}</span></div><p class="muted">${esc(a.ket)}</p>
+<select onchange="ubahAset(${a.id},this.value)"><option ${a.status=="ada"?"selected":""}>ada</option><option ${a.status=="dipinjam"?"selected":""}>dipinjam</option><option ${a.status=="rusak"?"selected":""}>rusak</option></select></div>`).join("")}`}
+function formAset(){openSheet(`<h3>Tambah Aset</h3><label>Nama</label><input id="a_n"><label>Jumlah</label><input id="a_j" type="number" value="1"><label>Status</label><select id="a_s"><option>ada</option><option>dipinjam</option><option>rusak</option></select><label>Keterangan / peminjam</label><input id="a_k"><button class="btn gold" onclick="simpanAset()">Simpan</button>`)}
+function simpanAset(){DB.aset.push({id:Date.now(),nama:a_n.value,jumlah:+a_j.value,status:a_s.value,ket:a_k.value});save();closeSheet();render()}
+function ubahAset(id,s){DB.aset.find(a=>a.id==id).status=s;save();render()}
